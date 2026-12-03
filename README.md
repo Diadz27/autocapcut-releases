@@ -4,36 +4,35 @@ Repo này chỉ chứa **file cài đặt** (không chứa mã nguồn).
 
 ## Tải bản mới nhất
 
-**v3.8.1** - 2026-11-28 · Windows 10/11 64-bit
+**v3.8.2** - 2026-12-03 · Windows 10/11 64-bit
 
-- [Tải trực tiếp AutoCapCut-Setup-3.8.1.exe](https://github.com/Diadz27/autocapcut-releases/releases/latest/download/AutoCapCut-Setup-3.8.1.exe) (88,9 MB)
+- [Tải trực tiếp AutoCapCut-Setup-3.8.2.exe](https://github.com/Diadz27/autocapcut-releases/releases/latest/download/AutoCapCut-Setup-3.8.2.exe) (89,0 MB)
 - [Trang Releases (tất cả phiên bản)](https://github.com/Diadz27/autocapcut-releases/releases)
 
 > Đường dẫn `/releases/latest/download/...` **tự trỏ về bản mới nhất** khi có bản mới.
 
-## Có gì mới ở 3.8.1
+## Có gì mới ở 3.8.2
 
-- **Review Phim luồng 3 bước & chọn thời lượng tổng**:
-  - Sắp xếp rõ 3 bước (Chọn project & phụ đề → Chọn thời lượng & lời bình → Dựng CapCut), chọn mục tiêu ngay đầu luồng (`Theo lời bình`, `1 phút`, `3 phút`, `5 phút`, `10 phút`, hoặc tự nhập `phút:giây`), tự tính đoạn mở đầu vào quỹ thời lượng, dự báo trước khi ghi và tăng tốc phân tích media.
-  - Sửa xoá sạch trạng thái DeepSeek cũ khi chuyển nguồn lời bình từ `DeepSeek` sang `Cục bộ`.
-- **Phụ đề → Project CapCut trực tiếp**:
-  - Trình xem & chỉnh sửa trực tiếp với 3 chế độ (`Giữ nguyên`, `Dễ đọc`, `Tuỳ chỉnh`), Sửa / Gộp / Tách câu giữ nguyên khoảng lặng và tạo nhanh project CapCut (tự giữ phụ đề khi gặp lỗi ghi hoặc đổi thiết lập).
-  - Sửa đếm cộng dồn chính xác khi thử lại riêng câu lỗi và tự dọn trạng thái dịch cũ khi đổi chế độ định dạng hoặc gộp/tách câu.
-- **Kết nối AI — Khôi phục DeepSeek (tuỳ chọn) & Storyboard AI (Gemini)**:
-  - Gom `Gemini API Key` và `DeepSeek API Key` vào cùng mục `Kết nối AI` trong Cài đặt (mã hoá cục bộ bằng Windows DPAPI), dùng lại luồng DeepSeek viết lời bình Review Phim và dịch phụ đề trong Phụ đề / Reup / Douyin mà vẫn giữ thứ tự và mốc giờ.
+- **Review Phim — Khôi phục Gemini (viết lời bình) cạnh DeepSeek**:
+  - Chọn `Gemini (viết lời bình)` ngay cạnh `DeepSeek` ở nguồn AI Review Phim, dùng chung `Gemini API Key` đã lưu mã hoá cục bộ bằng Windows DPAPI trong Cài đặt, có nút Huỷ khi đang chạy và giữ nguyên lời bình bạn đã sửa khi gặp lỗi mạng, hết hạn mức hoặc đổi nhà cung cấp.
+- **Review Phim — Giữ đủ mở đầu, thân và đoạn kết trên phim dài**:
+  - Khi chọn mục tiêu nén ngắn (`1 phút`, `3 phút`, `Theo lời bình`) trên phụ đề phim dài, lời bình giữ neo phần kết bám theo phụ đề gốc (không tự bịa), phát hiện phản hồi bị cắt giữa JSON để tự nối phần đuôi và báo rõ khoảng phút còn thiếu thay vì báo đủ giả.
+  - Nút chèn thêm đoạn kết trong Review Phim lấy đúng cảnh phần cuối của phụ đề/phim thay vì lặp lại cảnh cũ hoặc tua về đầu phim.
+- **Phụ đề & khung dọc 9:16 — Không bẻ ký tự và không tách thêm giọng đọc**:
+  - Sửa lỗi rớt 1 ký tự xuống dòng hoặc cắt đôi tên riêng ở khung dọc 9:16, giữ dấu xuống dòng bên trong cùng 1 câu phụ đề để không chia thêm đoạn giọng đọc, và bổ sung cơ chế watchdog tránh treo Whisper/FFmpeg.
 
 ## Kiểm tra file đã tải (khuyến nghị 1 lần)
 
 Mở PowerShell tại thư mục chứa file và chạy:
 
 ```powershell
-Get-FileHash .\AutoCapCut-Setup-3.8.1.exe -Algorithm SHA256
+Get-FileHash .\AutoCapCut-Setup-3.8.2.exe -Algorithm SHA256
 ```
 
 Kết quả phải là:
 
 ```
-87b4cf3a3c6e3d02ca1284b63c7ea809e4fd5b78ecdf08add39022f6b890da12
+8ff2ead736bdd0ea4a6104edb8ecb46a664388f845d6bbea0ef984aec3b381ab
 ```
 
 Mã SHA256 của mỗi phiên bản nằm trong file `checksums.txt` đi kèm release.
