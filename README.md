@@ -4,35 +4,35 @@ Repo này chỉ chứa **file cài đặt** (không chứa mã nguồn).
 
 ## Tải bản mới nhất
 
-**v3.8.2** - 2026-12-03 · Windows 10/11 64-bit
+**v3.8.3** - 2026-12-06 · Windows 10/11 64-bit
 
-- [Tải trực tiếp AutoCapCut-Setup-3.8.2.exe](https://github.com/Diadz27/autocapcut-releases/releases/latest/download/AutoCapCut-Setup-3.8.2.exe) (89,0 MB)
+- [Tải trực tiếp AutoCapCut-Setup-3.8.3.exe](https://github.com/Diadz27/autocapcut-releases/releases/latest/download/AutoCapCut-Setup-3.8.3.exe) (89,2 MB)
 - [Trang Releases (tất cả phiên bản)](https://github.com/Diadz27/autocapcut-releases/releases)
 
 > Đường dẫn `/releases/latest/download/...` **tự trỏ về bản mới nhất** khi có bản mới.
 
-## Có gì mới ở 3.8.2
+## Có gì mới ở 3.8.3
 
-- **Review Phim — Khôi phục Gemini (viết lời bình) cạnh DeepSeek**:
-  - Chọn `Gemini (viết lời bình)` ngay cạnh `DeepSeek` ở nguồn AI Review Phim, dùng chung `Gemini API Key` đã lưu mã hoá cục bộ bằng Windows DPAPI trong Cài đặt, có nút Huỷ khi đang chạy và giữ nguyên lời bình bạn đã sửa khi gặp lỗi mạng, hết hạn mức hoặc đổi nhà cung cấp.
-- **Review Phim — Giữ đủ mở đầu, thân và đoạn kết trên phim dài**:
-  - Khi chọn mục tiêu nén ngắn (`1 phút`, `3 phút`, `Theo lời bình`) trên phụ đề phim dài, lời bình giữ neo phần kết bám theo phụ đề gốc (không tự bịa), phát hiện phản hồi bị cắt giữa JSON để tự nối phần đuôi và báo rõ khoảng phút còn thiếu thay vì báo đủ giả.
-  - Nút chèn thêm đoạn kết trong Review Phim lấy đúng cảnh phần cuối của phụ đề/phim thay vì lặp lại cảnh cũ hoặc tua về đầu phim.
-- **Phụ đề & khung dọc 9:16 — Không bẻ ký tự và không tách thêm giọng đọc**:
-  - Sửa lỗi rớt 1 ký tự xuống dòng hoặc cắt đôi tên riêng ở khung dọc 9:16, giữ dấu xuống dòng bên trong cùng 1 câu phụ đề để không chia thêm đoạn giọng đọc, và bổ sung cơ chế watchdog tránh treo Whisper/FFmpeg.
+- **Review Phim — Viết bù nhiều đoạn thiếu & phục hồi sau lỗi**:
+  - Ghi nhớ trạng thái từng khoảng thời gian khi AI dừng giữa chừng hoặc gặp lỗi mạng/hạn mức, hỗ trợ viết bù riêng từng đoạn còn thiếu kể cả khi phía sau đã có lời bình, chèn đúng thứ tự thời gian, giữ nguyên các câu đã sửa tay và tiếp tục phần còn thiếu sau khi đóng/mở lại project.
+- **Review Phim — Giọng ngoài, mục tiêu thời lượng & hoàn tác**:
+  - Hiển thị dự báo Trước dán / Sau dán khi dán lời bình ngoài, xem trước danh sách câu giữ/bỏ khi co lời bình theo mục tiêu và hoàn tác mà vẫn giữ nguyên câu sửa tay.
+  - Cảnh báo rõ khi file giọng ngoài lệch thời lượng mục tiêu (ví dụ 12 phút vs 10 phút) mà vẫn giữ nguyên 100% file gốc, đồng thời sửa lỗi dính track cũ để ưu tiên lời bình trong tool khi vừa soạn kịch bản.
+- **Review Phim — Xuất MP4 chỉ hình (giữ hoặc ẩn phụ đề)**:
+  - Xuất trực tiếp video MP4 không có luồng âm thanh (tùy chọn giữ hoặc ẩn phụ đề) theo đúng thứ tự cảnh mà không làm thay đổi project CapCut nguồn trên đĩa.
 
 ## Kiểm tra file đã tải (khuyến nghị 1 lần)
 
 Mở PowerShell tại thư mục chứa file và chạy:
 
 ```powershell
-Get-FileHash .\AutoCapCut-Setup-3.8.2.exe -Algorithm SHA256
+Get-FileHash .\AutoCapCut-Setup-3.8.3.exe -Algorithm SHA256
 ```
 
 Kết quả phải là:
 
 ```
-8ff2ead736bdd0ea4a6104edb8ecb46a664388f845d6bbea0ef984aec3b381ab
+b204af40a13d8b9eea268fcf9acf68c7e3dced3829247f4defa0d9655f28e3f1
 ```
 
 Mã SHA256 của mỗi phiên bản nằm trong file `checksums.txt` đi kèm release.
